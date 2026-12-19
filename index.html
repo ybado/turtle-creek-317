@@ -59,12 +59,11 @@ fbq('init','1019134523283686');fbq('track','PageView');
 <div class="wrap">
   <header><img src="ybf-logo.png" alt="Yoli Badovinus-Ford Real Estate Strategist&trade;"></header>
 
-  <!-- Virtual open house player (Sat Dec 19, 4 PM CT). Remove or change after the event per Yoli. -->
-  <section class="oh" aria-label="Virtual open house">
-    <span class="tag">VIRTUAL OPEN HOUSE</span>
-    <div class="when">Saturday, December 19<br>4:00 PM Central</div>
-    <p class="what">Watch the full virtual tour of Unit 317 here.</p>
-    <div class="tourvid"><button type="button" id="unmute" class="unmute" hidden>&#128263; Tap to Unmute</button><video id="tourvideo" src="virtual-open-house.mp4" poster="virtual-open-house-poster.jpg" controls playsinline preload="metadata"></video></div>
+  <!-- Exclusive replay announcement (after the Dec 19 premiere). Full tour is not public. -->
+  <section class="oh" aria-label="Virtual open house replay">
+    <span class="tag">EXCLUSIVE REPLAY</span>
+    <div class="when">December 26&ndash;30</div>
+    <p class="what">Missed the virtual open house? The full tour of Unit 317 returns for an exclusive replay, December 26 through 30. Want to see it sooner, or in person? Request your private tour below.</p>
     <a class="btn" href="#tour">Get the private tour</a>
   </section>
 
@@ -130,33 +129,5 @@ fbq('init','1019134523283686');fbq('track','PageView');
   })();
 </script>
 <script src="https://link.communitymarketleader.com/js/form_embed.js"></script>
-<script>
-/* Live window: Sat Dec 19 2026, 4:00-4:30 PM Central (22:00-22:30 UTC). */
-(function(){
-  var START=Date.UTC(2026,11,19,22,0,0), END=Date.UTC(2026,11,19,22,30,0);
-  var v=document.getElementById('tourvideo'), b=document.getElementById('unmute');
-  if(!v) return;
-  var sec=v.closest('.oh'), started=false;
-  function showUnmute(){ b.hidden=!v.muted; }
-  b.addEventListener('click',function(){ v.muted=false; v.volume=1; v.play(); showUnmute(); });
-  v.addEventListener('volumechange',showUnmute);
-  function goLive(){
-    started=true; v.loop=true; v.preload='auto'; v.muted=false;
-    var p=v.play();
-    if(p&&p.catch){ p.catch(function(){ v.muted=true; v.play().catch(function(){}); showUnmute(); }); }
-    showUnmute();
-  }
-  function endLive(){
-    v.pause(); v.loop=false;
-    var w=v.closest('.tourvid'); if(w) w.remove();
-    var t=sec.querySelector('.tag'); if(t) t.textContent='EXCLUSIVE REPLAY';
-    var wh=sec.querySelector('.when'); if(wh) wh.innerHTML='December 26&ndash;30';
-    var wt=sec.querySelector('.what'); if(wt) wt.textContent='Missed the virtual open house? The full tour of Unit 317 returns for an exclusive replay, December 26 through 30. Want to see it sooner, or in person? Request your private tour below.';
-    clearInterval(timer);
-  }
-  function tick(){ var n=Date.now(); if(n>=END){ endLive(); } else if(n>=START && !started){ goLive(); } }
-  var timer=setInterval(tick,5000); tick();
-})();
-</script>
 </body>
 </html>
